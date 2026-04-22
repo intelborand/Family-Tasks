@@ -38,6 +38,7 @@ export default {
     title: "Завдання",
     addTask: "Додати завдання",
     noTasks: "Завдань ще немає",
+    statusTitle: "Статус",
     status: {
       pending: "Очікує",
       inProgress: "В процесі",

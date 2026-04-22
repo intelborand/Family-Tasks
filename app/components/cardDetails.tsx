@@ -1,4 +1,3 @@
-// CardDetails.tsx
 import { Timestamp, deleteDoc, doc, updateDoc } from "firebase/firestore";
 import React, { useState } from "react";
 import {
@@ -9,7 +8,9 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { db } from "../../firebaseConfig";
+import { t } from "../i18n";
 import { Task } from "./taskCard";
 
 interface CardDetailsProps {
@@ -26,9 +27,24 @@ const STATUSES: {
   bg: string;
   color: string;
 }[] = [
-  { value: "pending", label: "В ожидании", bg: "#FFF3CD", color: "#856404" },
-  { value: "inProgress", label: "В процессе", bg: "#CCE5FF", color: "#004085" },
-  { value: "done", label: "Готово", bg: "#D1E7DD", color: "#0A3622" },
+  {
+    value: "pending",
+    label: t("tasks.status.pending"),
+    bg: "#FFF3CD",
+    color: "#856404",
+  },
+  {
+    value: "inProgress",
+    label: t("tasks.status.inProgress"),
+    bg: "#CCE5FF",
+    color: "#004085",
+  },
+  {
+    value: "done",
+    label: t("tasks.status.done"),
+    bg: "#D1E7DD",
+    color: "#0A3622",
+  },
 ];
 
 export const CardDetails = ({
@@ -43,12 +59,12 @@ export const CardDetails = ({
 
   const date =
     task.createdAt instanceof Timestamp
-      ? task.createdAt.toDate().toLocaleDateString("ru-RU", {
+      ? task.createdAt.toDate().toLocaleDateString(undefined, {
           day: "2-digit",
           month: "long",
           year: "numeric",
         })
-      : "Дата неизвестна";
+      : t("tasks.unknownDate");
 
   const handleStatusChange = async (newStatus: Task["status"]) => {
     setStatus(newStatus);
@@ -58,19 +74,19 @@ export const CardDetails = ({
       });
       onUpdated({ ...task, status: newStatus });
     } catch (e) {
-      Alert.alert("Ошибка", "Не удалось обновить статус");
-      setStatus(task.status); // откатываем
+      Alert.alert(t("common.error"), t("taskDetails.errorStatus"));
+      setStatus(task.status);
     }
   };
 
   const handleDelete = () => {
     Alert.alert(
-      "Удалить задачу?",
-      `"${task.title}" будет удалена безвозвратно.`,
+      t("taskDetails.deleteConfirmTitle"),
+      t("taskDetails.deleteConfirmMessage", { title: task.title }),
       [
-        { text: "Отмена", style: "cancel" },
+        { text: t("taskDetails.deleteCancel"), style: "cancel" },
         {
-          text: "Удалить",
+          text: t("taskDetails.deleteConfirm"),
           style: "destructive",
           onPress: async () => {
             setLoading(true);
@@ -78,7 +94,7 @@ export const CardDetails = ({
               await deleteDoc(doc(db, "families", familyId, "tasks", task.id));
               onDeleted();
             } catch (e) {
-              Alert.alert("Ошибка", "Не удалось удалить задачу");
+              Alert.alert(t("common.error"), t("taskDetails.errorDelete"));
               setLoading(false);
             }
           },
@@ -90,72 +106,80 @@ export const CardDetails = ({
   const currentStatus = STATUSES.find((s) => s.value === status)!;
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      {/* Шапка */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={onClose} style={styles.backButton}>
-          <Text style={styles.backText}>← Назад</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Задача</Text>
-        <View style={{ width: 70 }} />
-      </View>
-
-      {/* Основная инфо */}
-      <View style={styles.card}>
-        <Text style={styles.taskTitle}>{task.title}</Text>
-
-        <View style={styles.infoRow}>
-          <Text style={styles.infoLabel}>Назначено</Text>
-          <Text style={styles.infoValue}>👤 {task.assignedTo}</Text>
+    <SafeAreaView>
+      <ScrollView contentContainerStyle={styles.container}>
+        {/* Header */}
+        <View style={styles.header}>
+          <TouchableOpacity onPress={onClose} style={styles.backButton}>
+            <Text style={styles.backText}>{t("taskDetails.back")}</Text>
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>{t("taskDetails.title")}</Text>
+          <View style={{ width: 70 }} />
         </View>
 
-        <View style={styles.infoRow}>
-          <Text style={styles.infoLabel}>Создано</Text>
-          <Text style={styles.infoValue}>📅 {date}</Text>
-        </View>
+        {/* Main Content */}
+        <View style={styles.card}>
+          <Text style={styles.taskTitle}>{task.title}</Text>
 
-        <View style={styles.infoRow}>
-          <Text style={styles.infoLabel}>Статус</Text>
-          <View style={[styles.badge, { backgroundColor: currentStatus.bg }]}>
-            <Text style={[styles.badgeText, { color: currentStatus.color }]}>
-              {currentStatus.label}
-            </Text>
+          {task.details && (
+            <Text style={styles.taskDetails}>{task.details}</Text>
+          )}
+
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>{t("tasks.assignedTo")}</Text>
+            <Text style={styles.infoValue}>👤 {task.assignedTo}</Text>
+          </View>
+
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>{t("tasks.createdAt")}</Text>
+            <Text style={styles.infoValue}>📅 {date}</Text>
+          </View>
+
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>{t("tasks.statusTitle")}</Text>
+            <View style={[styles.badge, { backgroundColor: currentStatus.bg }]}>
+              <Text style={[styles.badgeText, { color: currentStatus.color }]}>
+                {currentStatus.label}
+              </Text>
+            </View>
           </View>
         </View>
-      </View>
 
-      {/* Изменить статус */}
-      <Text style={styles.sectionTitle}>Изменить статус</Text>
-      <View style={styles.statusGroup}>
-        {STATUSES.map((s) => (
-          <TouchableOpacity
-            key={s.value}
-            style={[
-              styles.statusButton,
-              { backgroundColor: s.bg, borderColor: s.color },
-              status === s.value && styles.statusButtonActive,
-            ]}
-            onPress={() => handleStatusChange(s.value)}
-          >
-            <Text style={[styles.statusButtonText, { color: s.color }]}>
-              {status === s.value ? "✓ " : ""}
-              {s.label}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
+        {/* Change status */}
+        <Text style={styles.sectionTitle}>{t("taskDetails.changeStatus")}</Text>
+        <View style={styles.statusGroup}>
+          {STATUSES.map((s) => (
+            <TouchableOpacity
+              key={s.value}
+              style={[
+                styles.statusButton,
+                { backgroundColor: s.bg, borderColor: s.color },
+                status === s.value && styles.statusButtonActive,
+              ]}
+              onPress={() => handleStatusChange(s.value)}
+            >
+              <Text style={[styles.statusButtonText, { color: s.color }]}>
+                {status === s.value ? "✓ " : ""}
+                {s.label}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
 
-      {/* Удалить */}
-      <TouchableOpacity
-        style={[styles.deleteButton, loading && styles.deleteButtonDisabled]}
-        onPress={handleDelete}
-        disabled={loading}
-      >
-        <Text style={styles.deleteButtonText}>
-          {loading ? "Удаление..." : "🗑 Удалить задачу"}
-        </Text>
-      </TouchableOpacity>
-    </ScrollView>
+        {/* Remove */}
+        <TouchableOpacity
+          style={[styles.deleteButton, loading && styles.deleteButtonDisabled]}
+          onPress={handleDelete}
+          disabled={loading}
+        >
+          <Text style={styles.deleteButtonText}>
+            {loading
+              ? t("taskDetails.deleting")
+              : "🗑" + t("taskDetails.delete")}
+          </Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
@@ -201,6 +225,13 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#1a1a1a",
     marginBottom: 4,
+  },
+  taskDetails: {
+    fontSize: 15,
+    padding: 12,
+    backgroundColor: "#8b8787",
+    borderRadius: 12,
+    color: "#333",
   },
   infoRow: {
     flexDirection: "row",

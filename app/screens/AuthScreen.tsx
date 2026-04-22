@@ -15,6 +15,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { auth } from "../../firebaseConfig";
 import { t } from "../i18n";
 
@@ -68,105 +69,107 @@ export const AuthScreen = ({ onAuth }: AuthScreenProps) => {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
-      <View style={styles.inner}>
-        {/* Заголовок */}
-        <View style={styles.titleBlock}>
-          <Text style={styles.emoji}>🏠</Text>
-          <Text style={styles.title}>Family Tasks</Text>
-          <Text style={styles.subtitle}>
-            {mode === "login"
-              ? t("auth.loginSubtitle")
-              : t("auth.registerSubtitle")}
-          </Text>
-        </View>
-
-        {/* Переключатель */}
-        <View style={styles.toggle}>
-          <TouchableOpacity
-            style={[
-              styles.toggleBtn,
-              mode === "login" && styles.toggleBtnActive,
-            ]}
-            onPress={() => setMode("login")}
-          >
-            <Text
-              style={[
-                styles.toggleText,
-                mode === "login" && styles.toggleTextActive,
-              ]}
-            >
-              {t("auth.login")}
+    <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        style={styles.container}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <View style={styles.inner}>
+          {/* Заголовок */}
+          <View style={styles.titleBlock}>
+            <Text style={styles.emoji}>🏠</Text>
+            <Text style={styles.title}>Family Tasks</Text>
+            <Text style={styles.subtitle}>
+              {mode === "login"
+                ? t("auth.loginSubtitle")
+                : t("auth.registerSubtitle")}
             </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[
-              styles.toggleBtn,
-              mode === "register" && styles.toggleBtnActive,
-            ]}
-            onPress={() => setMode("register")}
-          >
-            <Text
-              style={[
-                styles.toggleText,
-                mode === "register" && styles.toggleTextActive,
-              ]}
-            >
-              {t("auth.register")}
-            </Text>
-          </TouchableOpacity>
-        </View>
+          </View>
 
-        {/* Форма */}
-        <View style={styles.form}>
-          {mode === "register" && (
+          {/* Переключатель */}
+          <View style={styles.toggle}>
+            <TouchableOpacity
+              style={[
+                styles.toggleBtn,
+                mode === "login" && styles.toggleBtnActive,
+              ]}
+              onPress={() => setMode("login")}
+            >
+              <Text
+                style={[
+                  styles.toggleText,
+                  mode === "login" && styles.toggleTextActive,
+                ]}
+              >
+                {t("auth.login")}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.toggleBtn,
+                mode === "register" && styles.toggleBtnActive,
+              ]}
+              onPress={() => setMode("register")}
+            >
+              <Text
+                style={[
+                  styles.toggleText,
+                  mode === "register" && styles.toggleTextActive,
+                ]}
+              >
+                {t("auth.register")}
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* Форма */}
+          <View style={styles.form}>
+            {mode === "register" && (
+              <TextInput
+                style={styles.input}
+                placeholder={t("auth.name")}
+                placeholderTextColor="#aaa"
+                value={name}
+                onChangeText={setName}
+                autoCapitalize="words"
+              />
+            )}
             <TextInput
               style={styles.input}
-              placeholder={t("auth.name")}
+              placeholder={t("auth.email")}
               placeholderTextColor="#aaa"
-              value={name}
-              onChangeText={setName}
-              autoCapitalize="words"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
             />
-          )}
-          <TextInput
-            style={styles.input}
-            placeholder={t("auth.email")}
-            placeholderTextColor="#aaa"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
-          <TextInput
-            style={styles.input}
-            placeholder={t("auth.password")}
-            placeholderTextColor="#aaa"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-          />
-        </View>
+            <TextInput
+              style={styles.input}
+              placeholder={t("auth.password")}
+              placeholderTextColor="#aaa"
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+            />
+          </View>
 
-        {/* Кнопка */}
-        <TouchableOpacity
-          style={[styles.submitBtn, loading && styles.submitBtnDisabled]}
-          onPress={handleSubmit}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color="#fff" />
-          ) : (
-            <Text style={styles.submitText}>
-              {mode === "login" ? t("auth.loginBtn") : t("auth.registerBtn")}
-            </Text>
-          )}
-        </TouchableOpacity>
-      </View>
-    </KeyboardAvoidingView>
+          {/* Кнопка */}
+          <TouchableOpacity
+            style={[styles.submitBtn, loading && styles.submitBtnDisabled]}
+            onPress={handleSubmit}
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.submitText}>
+                {mode === "login" ? t("auth.loginBtn") : t("auth.registerBtn")}
+              </Text>
+            )}
+          </TouchableOpacity>
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 };
 

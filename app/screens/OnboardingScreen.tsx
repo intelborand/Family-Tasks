@@ -20,6 +20,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { auth, db } from "../../firebaseConfig";
 import { t } from "../i18n";
 
@@ -138,7 +139,7 @@ export const OnboardingScreen = ({ onDone }: OnboardingScreenProps) => {
   // --- Экран выбора ---
   if (mode === "choose") {
     return (
-      <View style={styles.container}>
+      <SafeAreaView style={styles.container}>
         <View style={styles.titleBlock}>
           <Text style={styles.emoji}>👨‍👩‍👧‍👦</Text>
           <Text style={styles.title}>{t("onboarding.title")}</Text>
@@ -170,81 +171,85 @@ export const OnboardingScreen = ({ onDone }: OnboardingScreenProps) => {
           </View>
           <Text style={styles.optionArrow}>→</Text>
         </TouchableOpacity>
-      </View>
+      </SafeAreaView>
     );
   }
 
   // --- Создать / Войти ---
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
-      <View style={styles.inner}>
-        <TouchableOpacity
-          onPress={() => setMode("choose")}
-          style={styles.backButton}
-        >
-          <Text style={styles.backText}>{t("onboarding.back")}</Text>
-        </TouchableOpacity>
+    <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        style={styles.container}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <View style={styles.inner}>
+          <TouchableOpacity
+            onPress={() => setMode("choose")}
+            style={styles.backButton}
+          >
+            <Text style={styles.backText}>{t("onboarding.back")}</Text>
+          </TouchableOpacity>
 
-        <View style={styles.titleBlock}>
-          <Text style={styles.emoji}>{mode === "create" ? "🏠" : "🔑"}</Text>
-          <Text style={styles.title}>
-            {mode === "create"
-              ? t("onboarding.createFamily")
-              : t("onboarding.joinFamily")}
-          </Text>
+          <View style={styles.titleBlock}>
+            <Text style={styles.emoji}>{mode === "create" ? "🏠" : "🔑"}</Text>
+            <Text style={styles.title}>
+              {mode === "create"
+                ? t("onboarding.createFamily")
+                : t("onboarding.joinFamily")}
+            </Text>
+          </View>
+
+          {mode === "create" ? (
+            <>
+              <TextInput
+                style={styles.input}
+                placeholder={t("onboarding.familyNamePlaceholder")}
+                placeholderTextColor="#aaa"
+                value={familyName}
+                onChangeText={setFamilyName}
+                autoCapitalize="words"
+              />
+              <TouchableOpacity
+                style={[styles.submitBtn, loading && styles.submitBtnDisabled]}
+                onPress={handleCreate}
+                disabled={loading}
+              >
+                {loading ? (
+                  <ActivityIndicator color="#fff" />
+                ) : (
+                  <Text style={styles.submitText}>
+                    {t("onboarding.create")}
+                  </Text>
+                )}
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <TextInput
+                style={[styles.input, styles.codeInput]}
+                placeholder={t("onboarding.codePlaceholder")}
+                placeholderTextColor="#aaa"
+                value={inviteCode}
+                onChangeText={setInviteCode}
+                autoCapitalize="characters"
+                maxLength={4}
+              />
+              <TouchableOpacity
+                style={[styles.submitBtn, loading && styles.submitBtnDisabled]}
+                onPress={handleJoin}
+                disabled={loading}
+              >
+                {loading ? (
+                  <ActivityIndicator color="#fff" />
+                ) : (
+                  <Text style={styles.submitText}>{t("onboarding.join")}</Text>
+                )}
+              </TouchableOpacity>
+            </>
+          )}
         </View>
-
-        {mode === "create" ? (
-          <>
-            <TextInput
-              style={styles.input}
-              placeholder={t("onboarding.familyNamePlaceholder")}
-              placeholderTextColor="#aaa"
-              value={familyName}
-              onChangeText={setFamilyName}
-              autoCapitalize="words"
-            />
-            <TouchableOpacity
-              style={[styles.submitBtn, loading && styles.submitBtnDisabled]}
-              onPress={handleCreate}
-              disabled={loading}
-            >
-              {loading ? (
-                <ActivityIndicator color="#fff" />
-              ) : (
-                <Text style={styles.submitText}>{t("onboarding.create")}</Text>
-              )}
-            </TouchableOpacity>
-          </>
-        ) : (
-          <>
-            <TextInput
-              style={[styles.input, styles.codeInput]}
-              placeholder={t("onboarding.codePlaceholder")}
-              placeholderTextColor="#aaa"
-              value={inviteCode}
-              onChangeText={setInviteCode}
-              autoCapitalize="characters"
-              maxLength={4}
-            />
-            <TouchableOpacity
-              style={[styles.submitBtn, loading && styles.submitBtnDisabled]}
-              onPress={handleJoin}
-              disabled={loading}
-            >
-              {loading ? (
-                <ActivityIndicator color="#fff" />
-              ) : (
-                <Text style={styles.submitText}>{t("onboarding.join")}</Text>
-              )}
-            </TouchableOpacity>
-          </>
-        )}
-      </View>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 };
 

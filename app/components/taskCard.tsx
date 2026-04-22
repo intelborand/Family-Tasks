@@ -8,12 +8,14 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { t } from "../i18n";
 
 const CARD_WIDTH = (Dimensions.get("window").width - 12 * 3) / 2;
 
 interface Task {
   id: string;
   title: string;
+  details?: string;
   assignedTo: string;
   status: "pending" | "inProgress" | "done";
   createdAt: Timestamp | null;
@@ -27,9 +29,17 @@ interface StatusConfig {
 
 const StatusBadge = ({ status }: { status: Task["status"] }) => {
   const config: Record<Task["status"], StatusConfig> = {
-    pending: { label: "В ожидании", bg: "#FFF3CD", color: "#856404" },
-    inProgress: { label: "В процессе", bg: "#CCE5FF", color: "#004085" },
-    done: { label: "Готово", bg: "#D1E7DD", color: "#0A3622" },
+    pending: {
+      label: t("tasks.status.pending"),
+      bg: "#FFF3CD",
+      color: "#856404",
+    },
+    inProgress: {
+      label: t("tasks.status.inProgress"),
+      bg: "#CCE5FF",
+      color: "#004085",
+    },
+    done: { label: t("tasks.status.done"), bg: "#D1E7DD", color: "#0A3622" },
   };
   const s = config[status];
 
@@ -43,8 +53,12 @@ const StatusBadge = ({ status }: { status: Task["status"] }) => {
 const TaskCard = ({ task }: { task: Task }) => {
   const date =
     task.createdAt instanceof Timestamp
-      ? task.createdAt.toDate().toLocaleDateString("ru-RU")
-      : "Дата неизвестна";
+      ? task.createdAt.toDate().toLocaleDateString(undefined, {
+          day: "2-digit",
+          month: "long",
+          year: "numeric",
+        })
+      : t("tasks.unknownDate");
 
   return (
     <View style={styles.card}>

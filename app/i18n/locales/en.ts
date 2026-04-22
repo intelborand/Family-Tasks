@@ -39,6 +39,7 @@ export default {
     title: "Tasks",
     addTask: "Add Task",
     noTasks: "No tasks yet",
+    statusTitle: "Status",
     status: {
       pending: "Pending",
       inProgress: "In Progress",
