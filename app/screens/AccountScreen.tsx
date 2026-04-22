@@ -1,9 +1,10 @@
 import { Ionicons } from "@expo/vector-icons";
 import { signOut } from "firebase/auth";
-import React, { useState } from "react";
+import { doc, getDoc } from "firebase/firestore";
+import React, { useEffect, useState } from "react";
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { auth } from "../../firebaseConfig";
+import { auth, db } from "../../firebaseConfig";
 
 interface AccountScreenProps {
   familyId: string;
@@ -11,8 +12,19 @@ interface AccountScreenProps {
 }
 
 export const AccountScreen = ({ familyId, onLogout }: AccountScreenProps) => {
-  const [showFamilyId, setShowFamilyId] = useState(false);
+  const [inviteCode, setInviteCode] = useState<string | null>(null);
+  const [showInviteCode, setShowInviteCode] = useState(false);
   const user = auth.currentUser;
+
+  useEffect(() => {
+    const fetchFamily = async () => {
+      const familyDoc = await getDoc(doc(db, "families", familyId));
+      if (familyDoc.exists()) {
+        setInviteCode(familyDoc.data().inviteCode);
+      }
+    };
+    fetchFamily();
+  }, [familyId]);
 
   const handleLogout = () => {
     Alert.alert("Sign out?", "You will need to sign in again.", [
@@ -44,13 +56,13 @@ export const AccountScreen = ({ familyId, onLogout }: AccountScreenProps) => {
       {/* Инфо */}
       <View style={styles.card}>
         <View style={styles.row}>
-          <Text style={styles.rowLabel}>Family ID</Text>
+          <Text style={styles.rowLabel}>Invite Code</Text>
           <Text style={styles.rowValue} numberOfLines={1}>
-            {showFamilyId ? familyId : "••••••••"}
+            {showInviteCode ? inviteCode : "••••••••"}
           </Text>
-          <TouchableOpacity onPress={() => setShowFamilyId(!showFamilyId)}>
+          <TouchableOpacity onPress={() => setShowInviteCode(!showInviteCode)}>
             <Ionicons
-              name={showFamilyId ? "eye-off-outline" : "eye-outline"}
+              name={showInviteCode ? "eye-off-outline" : "eye-outline"}
               size={20}
               color="#aaa"
             />
