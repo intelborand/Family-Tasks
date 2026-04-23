@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "#fff",
-    paddingBottom: 28,
+    paddingBottom: 12,
     paddingTop: 12,
     paddingHorizontal: 24,
     borderTopWidth: 1,
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   tabIcon: {
-    fontSize: 22,
+    fontSize: 18,
     opacity: 0.4,
   },
   tabIconActive: {
@@ -104,13 +104,13 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   addButton: {
-    width: 56,
-    height: 56,
+    width: 40,
+    height: 40,
     borderRadius: 28,
     backgroundColor: "#007AFF",
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 16,
+    marginBottom: 10,
     shadowColor: "#007AFF",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.4,
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   addButtonText: {
-    fontSize: 28,
+    fontSize: 20,
     color: "#fff",
     lineHeight: 32,
   },

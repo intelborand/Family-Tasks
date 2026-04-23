@@ -11,6 +11,7 @@ import { Task, TaskList } from "./components/taskCard";
 
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TabBar } from "./components/TabBar";
+import i18n from "./i18n";
 import { AccountScreen } from "./screens/AccountScreen";
 import { AddTaskScreen } from "./screens/AddTaskScreen";
 
@@ -21,6 +22,7 @@ export default function Index() {
   const [tasks, setTasks] = useState([]);
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [showAddTask, setShowAddTask] = useState(false);
+  const [locale, setLocale] = useState(i18n.locale);
 
   const [activeTab, setActiveTab] = useState<"dashboard" | "account">(
     "dashboard",
@@ -101,6 +103,10 @@ export default function Index() {
           onLogout={() => {
             setIsAuthed(false);
             setFamilyId(null);
+          }}
+          onLanguageChange={(code) => {
+            i18n.locale = code;
+            setLocale(code);
           }}
         />
       );

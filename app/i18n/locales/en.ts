@@ -62,6 +62,16 @@ export default {
     errorStatus: "Failed to update status",
     errorDelete: "Failed to delete task",
   },
+  account: {
+    title: "Account",
+    inviteCode: "Invite code",
+    email: "Email",
+    noName: "No name",
+    logoutConfirmTitle: "Log out?",
+    logoutConfirmMessage: "Are you sure you want to log out?",
+    logoutCancel: "Cancel",
+    logoutConfirm: "Log out",
+  },
   common: {
     error: "Error",
     ok: "OK",

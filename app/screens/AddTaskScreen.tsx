@@ -103,16 +103,16 @@ export const AddTaskScreen = ({
             <TouchableOpacity onPress={onClose} style={styles.backButton}>
               <Text style={styles.backText}>← {t("common.cancel")}</Text>
             </TouchableOpacity>
-            <Text style={styles.headerTitle}>New Task</Text>
+            <Text style={styles.headerTitle}>{t("tasks.addTask")}</Text>
             <View style={{ width: 70 }} />
           </View>
 
           {/* Title */}
           <View style={styles.section}>
-            <Text style={styles.label}>Title</Text>
+            <Text style={styles.label}>{t("tasks.title")}</Text>
             <TextInput
               style={styles.input}
-              placeholder="e.g. Buy groceries"
+              placeholder={t("tasks.titlePlaceholder")}
               placeholderTextColor="#aaa"
               value={title}
               onChangeText={setTitle}
@@ -121,10 +121,10 @@ export const AddTaskScreen = ({
 
           {/* Details */}
           <View style={styles.section}>
-            <Text style={styles.label}>Details</Text>
+            <Text style={styles.label}>{t("tasks.details")}</Text>
             <TextInput
               style={[styles.input, styles.textArea]}
-              placeholder="Optional details..."
+              placeholder={t("tasks.detailsPlaceholder")}
               placeholderTextColor="#aaa"
               value={details}
               onChangeText={setDetails}
@@ -136,7 +136,7 @@ export const AddTaskScreen = ({
 
           {/* Assign To */}
           <View style={styles.section}>
-            <Text style={styles.label}>Assign To</Text>
+            <Text style={styles.label}>{t("tasks.assignTo")}</Text>
             {loadingMembers ? (
               <ActivityIndicator color="#007AFF" style={{ marginTop: 12 }} />
             ) : (

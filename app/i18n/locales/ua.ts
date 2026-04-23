@@ -36,6 +36,7 @@ export default {
   },
   tasks: {
     title: "Завдання",
+    details: "Деталі",
     addTask: "Додати завдання",
     noTasks: "Завдань ще немає",
     statusTitle: "Статус",
@@ -47,6 +48,9 @@ export default {
     assignedTo: "Призначено",
     createdAt: "Створено",
     unknownDate: "Дата невідома",
+    titlePlaceholder: "Наприклад: Купити продукти",
+    detailsPlaceholder: "Деталі завдання...",
+    assignTo: "Призначити на",
   },
   taskDetails: {
     title: "Завдання",
@@ -60,6 +64,16 @@ export default {
     deleteConfirm: "Видалити",
     errorStatus: "Не вдалося оновити статус",
     errorDelete: "Не вдалося видалити завдання",
+  },
+  account: {
+    title: "Профіль",
+    inviteCode: "Код запрошення",
+    email: "Email",
+    noName: "Немає імені",
+    logoutConfirmTitle: "Вихід з акаунта?",
+    logoutConfirmMessage: "Ви впевнені, що хочете вийти?",
+    logoutCancel: "Скасувати",
+    logoutConfirm: "Вихід",
   },
   common: {
     error: "Помилка",

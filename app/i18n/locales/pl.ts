@@ -63,6 +63,16 @@ export default {
     errorStatus: "Nie udało się zaktualizować statusu",
     errorDelete: "Nie udało się usunąć zadania",
   },
+  account: {
+    title: "Profil",
+    inviteCode: "Kod zaproszenia",
+    email: "Email",
+    noName: "Brak imienia",
+    logoutConfirmTitle: "Wylogować się?",
+    logoutConfirmMessage: "Czy na pewno chcesz się wylogować?",
+    logoutCancel: "Anuluj",
+    logoutConfirm: "Wyloguj",
+  },
   common: {
     error: "Błąd",
     ok: "OK",
